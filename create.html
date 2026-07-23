@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Blog</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>MyBlog</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="blog.html">Blogs</a></li>
+    </ul>
+</nav>
+
+<section class="create-blog">
+
+<h2>Create New Blog</h2>
+
+<input type="text" id="title" placeholder="Blog Title">
+
+<input type="text" id="author" placeholder="Author Name">
+
+<input type="text" id="category" placeholder="Category">
+
+<input type="text" id="image" placeholder="Image URL">
+
+<textarea id="content" rows="8" placeholder="Write your blog..."></textarea>
+
+<button onclick="addBlog()">Publish Blog</button>
+
+</section>
+<script>
+window.onload = function () {
+
+    let index = localStorage.getItem("editBlog");
+
+    if(index !== null){
+
+        let blogs = JSON.parse(localStorage.getItem("blogs")) || [];
+
+        document.getElementById("title").value = blogs[index].title;
+        document.getElementById("author").value = blogs[index].author;
+        document.getElementById("category").value = blogs[index].category;
+        document.getElementById("image").value = blogs[index].image;
+        document.getElementById("content").value = blogs[index].content;
+
+        editIndex = index;
+
+        localStorage.removeItem("editBlog");
+    }
+
+}
+</script>
+
+<script src="script.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
